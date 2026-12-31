@@ -1,110 +1,117 @@
-# UR-Plastic – Website E-Commerce Kemasan Plastik (Laravel)
+<div align="center">
 
-Website e-commerce B2B untuk produk kemasan plastik kosmetik dan medis (pot cream, pot urine, sendok obat, botol kosmetik, dan aksesori kemasan) milik klien **AKE Sejahtera**. Pembeli dapat melihat katalog dan varian produk, mengisi keranjang dengan minimal order, checkout dengan kode promo, lalu membayar melalui simulasi QRIS atau Virtual Account. Admin mengelola produk, kategori, promo, pengguna, status pesanan, dan notifikasi.
+# UR-Plastic
 
-Proyek kelompok (5 orang), Program Studi Sistem Informasi, Universitas Multimedia Nusantara, 2026. Website ini dibangun dalam proyek untuk klien AKE Sejahtera pada mata kuliah **IS Project Management**, dengan perancangan sistem dari mata kuliah **E-Business** (lihat [ur-plastic-ecommerce-design](https://github.com/Steven-Nathaniel/ur-plastic-ecommerce-design)).
+**Website e-commerce kemasan plastik kosmetik dan medis untuk klien AKE Sejahtera**
 
-[![Demo live](https://img.shields.io/badge/Demo%20live-demo.metrobox.site-1565C0)](https://demo.metrobox.site/products)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
-![Blade](https://img.shields.io/badge/Blade-F05340?logo=laravel&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Blade](https://img.shields.io/badge/Blade-F05340?style=for-the-badge)
 
-**[Demo live](https://demo.metrobox.site/products)**: katalog, detail produk, keranjang, dan simulasi checkout berjalan di server Ubuntu (Nginx, PHP-FPM, MySQL). Tidak ada pembayaran sungguhan.
+[**Buka demo live**](https://demo.metrobox.site) · [Desain sistem (UML)](https://github.com/Steven-Nathaniel/ur-plastic-ecommerce-design)
 
-![Katalog produk](assets/catalog.png)
+</div>
 
-![Detail produk dengan minimal order, stok, dan tombol request jumlah](assets/product.png)
+![Beranda UR-Plastic](docs/beranda.png)
+
+## Ringkasan
+
+| | |
+|---|---|
+| **Jenis proyek** | Proyek kelompok (5 orang), Sistem Informasi, Universitas Multimedia Nusantara |
+| **Mata kuliah** | IS Project Management (pengembangan untuk klien), E-Business (perancangan sistem) |
+| **Tahun** | 2026 |
+| **Klien** | AKE Sejahtera, penjual kemasan plastik untuk kosmetik dan medis |
+| **Teknologi** | Laravel, PHP, Blade, MySQL |
+| **Demo** | [demo.metrobox.site](https://demo.metrobox.site) (pembayaran hanya simulasi) |
+
+Pembeli bisa melihat katalog dan varian produk, mengisi keranjang dengan minimal order, checkout dengan kode promo, lalu membayar lewat simulasi QRIS atau Virtual Account. Admin mengelola produk, kategori, promo, pengguna, status pesanan, dan notifikasi.
 
 ## Peran saya
 
-- **Perancangan sistem:** menyusun use case, activity, dan class diagram, serta rancangan data model untuk katalog, checkout, dan pengelolaan pesanan.
-- **Frontend:** membuat halaman Blade untuk pembeli dan admin.
-- **Backend dan database:** mengerjakan fitur Laravel dan struktur basis data MySQL (migration dan relasi tabel).
-- **Pengujian:** menguji alur pembelian dan pesanan dari katalog sampai pembayaran.
+1. **Perancangan sistem**: use case, activity, dan class diagram, serta rancangan tabel untuk katalog, checkout, dan pesanan.
+2. **Frontend**: halaman Blade untuk pembeli (beranda, katalog, keranjang, checkout) dan admin.
+3. **Backend dan database**: fitur Laravel, migration, dan relasi tabel MySQL.
+4. **Pengujian**: menguji alur pembelian dari katalog sampai pembayaran dan perubahan status pesanan.
 
-## Fitur
+## Tampilan
 
-| Bagian | Fungsi |
-|---|---|
-| Publik | Beranda, katalog dengan filter kategori, terlaris, dan diskon, pencarian, detail produk, Tentang, FAQ, Kontak |
-| Akun | Daftar, masuk, profil |
-| Keranjang | Tambah, ubah, hapus; minimal order dan stok produk/varian dicek di tampilan dan server |
-| Checkout | Data pengiriman, catatan, kode promo (dicek ulang saat pesanan dibuat) |
-| Pembayaran (simulasi) | QRIS, VA BCA, BRI, CIMB, Mandiri, dengan hitung mundur dan tombol batal |
-| Pesanan | Riwayat dan pelacakan status |
-| Ulasan | Hanya untuk pesanan yang sudah dibayar dan diterima, satu ulasan per item |
-| Notifikasi | Tandai dibaca, bintang, arsip, hapus, per penerima |
-| Request produk | Formulir untuk pesanan di atas 2.000 unit |
-| Admin | Dashboard, CRUD produk, kategori, promo, pengguna, ubah status pesanan, broadcast notifikasi |
+| Tentang Kami | FAQ | Masuk |
+|---|---|---|
+| ![Tentang Kami](docs/tentang-kami.png) | ![FAQ](docs/faq.png) | ![Masuk](docs/masuk.png) |
 
-## Poin teknis
+## Fitur utama
 
-- **Stok dan promo tidak bocor.** Checkout mengunci baris pengguna, produk, dan varian dalam satu transaksi. Stok dan kuota promo dipesan saat pesanan dibuat, lalu dikembalikan tepat satu kali jika pembayaran dibatalkan atau kedaluwarsa.
-- **Batas waktu pembayaran di server.** Setiap pesanan yang belum dibayar punya `payment_expires_at` (10 menit). Muat ulang halaman tidak mengulang timer, dan scheduler menutup pesanan yang lewat batas setiap menit walaupun halaman pembayaran sudah ditutup.
-- **Notifikasi per penerima.** Status baca, bintang, arsip, dan hapus disimpan per pengguna.
-- **Tes regresi.** 10 feature test di `tests/Feature/StorefrontRegressionTest.php` (SQLite in-memory).
+**Untuk pembeli**
+- Katalog dengan filter kategori, produk terlaris, diskon, dan pencarian
+- Detail produk dengan varian, stok, dan minimal order
+- Keranjang, checkout dengan data pengiriman, catatan, dan kode promo
+- Simulasi pembayaran QRIS dan VA (BCA, BRI, CIMB, Mandiri) dengan batas waktu 10 menit
+- Riwayat dan status pesanan, ulasan produk setelah pesanan diterima
+- Formulir request produk untuk pesanan di atas 2.000 unit
+- Notifikasi yang bisa ditandai, diarsipkan, atau dihapus
 
-### Alur status pesanan
+**Untuk admin**
+- Dashboard ringkasan penjualan
+- Kelola produk, kategori, promo, dan pengguna
+- Ubah status pesanan dan kirim broadcast notifikasi
+
+## Alur belanja
 
 ```mermaid
-stateDiagram-v2
-    [*] --> pending: checkout<br/>(stok + promo dipesan)
-    pending --> confirmed: simulasi pembayaran lunas
-    pending --> cancelled: dibatalkan / lewat 10 menit<br/>(stok + promo dikembalikan)
-    confirmed --> processing: admin
-    processing --> shipped: admin
-    shipped --> delivered: admin
-    delivered --> [*]: pembeli bisa memberi ulasan
+flowchart LR
+    A[Katalog] --> B[Detail produk]
+    B --> C[Keranjang]
+    C --> D[Pengiriman dan promo]
+    D --> E{Bayar dalam 10 menit?}
+    E -- Ya --> F[Pesanan dikonfirmasi]
+    E -- Tidak / batal --> G[Pesanan dibatalkan<br/>stok dan promo kembali]
+    F --> H[Diproses, dikirim, diterima]
+    H --> I[Ulasan produk]
 ```
 
-## Struktur data
+Hal yang dijaga di sisi server:
+- Stok dan kuota promo dipesan saat pesanan dibuat dan dikembalikan satu kali saja jika pesanan batal atau kedaluwarsa.
+- Batas waktu pembayaran disimpan di database, jadi tidak ter-reset saat halaman dimuat ulang. Scheduler menutup pesanan yang lewat batas setiap menit.
+- Ulasan hanya bisa diberikan untuk pesanan yang sudah dibayar dan diterima.
 
-| Tabel | Fungsi |
-|---|---|
-| `users` | Pembeli dan admin (`role`) |
-| `categories`, `products`, `product_variants`, `product_images` | Katalog, stok, minimal order, `sold_count` |
-| `carts` | Isi keranjang per pengguna dan varian |
-| `orders`, `order_items` | Header pesanan (metode dan status pembayaran, status pesanan, batas waktu, promo) dan rinciannya |
-| `promos` | Kode diskon dengan batas pemakaian |
-| `reviews` | Ulasan setelah pesanan diterima |
-| `notifications_custom`, `notification_recipient_states` | Broadcast dan statusnya per pengguna |
-| `product_requests` | Permintaan jumlah di atas batas normal |
+## Struktur folder
 
-## Cara menjalankan
+```
+app/Http/Controllers/User/    katalog, keranjang, checkout, pesanan, ulasan
+app/Http/Controllers/Admin/   dashboard, produk, kategori, promo, pengguna, pesanan
+app/Services/OrderPayment.php konfirmasi, pembatalan, dan kedaluwarsa pembayaran
+database/migrations/          struktur tabel
+database/seeders/             data contoh: 17 produk, akun admin, dan pembeli
+resources/views/              tampilan Blade (user, admin, auth, layouts)
+tests/Feature/                tes alur checkout dan pembayaran
+```
 
-Butuh PHP 8.3, Composer 2, dan MySQL/MariaDB.
+## Menjalankan di komputer sendiri
+
+Kebutuhan: PHP 8.3, Composer 2, MySQL atau MariaDB.
 
 ```bash
 git clone https://github.com/Steven-Nathaniel/ur-plastic-ecommerce.git
 cd ur-plastic-ecommerce
 composer install
-cp .env.example .env            # Windows: copy .env.example .env
+cp .env.example .env
 php artisan key:generate
 ```
 
-Buat database, isi `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env`, lalu:
+Buat database kosong, isi `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env`, lalu:
 
 ```bash
 php artisan migrate --seed
-php artisan serve               # http://127.0.0.1:8000
-php artisan test                # menjalankan tes regresi
+php artisan serve        # buka http://127.0.0.1:8000
+php artisan test         # jalankan tes
 ```
 
-Seeder membuat akun admin dan sepuluh pembeli contoh **khusus untuk lokal**; ganti password-nya (lihat `database/seeders/DatabaseSeeder.php`) sebelum dipasang di server.
+Akun dari seeder hanya untuk percobaan lokal. Ganti password-nya sebelum dipasang di server.
 
-Agar pesanan yang belum dibayar kedaluwarsa otomatis, jalankan scheduler setiap menit:
+## Catatan
 
-```cron
-* * * * * cd /path/to/ur-plastic-ecommerce && php artisan schedule:run >> /dev/null 2>&1
-```
-
-## Batasan
-
-- Pembayaran hanya simulasi, tanpa payment gateway.
-- "Masuk dengan Google" dan "Lupa password" hanya tampilan.
-- Foto produk di demo memakai satu gambar placeholder.
-
-## Riwayat
-
-Awalnya dibuat dengan XAMPP dan Laravel 9, lalu diperbaiki (8 bug ditutup dengan tes regresi), di-upgrade ke Laravel 13, dan di-deploy ke server Ubuntu.
+- Pembayaran hanya simulasi, tidak terhubung ke payment gateway.
+- Tombol masuk dengan Google dan lupa password baru berupa tampilan.
+- Foto produk di demo memakai gambar contoh yang sama.
